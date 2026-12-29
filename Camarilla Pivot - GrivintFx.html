@@ -1,0 +1,22 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camarilla Pivot</title>
+<meta name="claude:search" content="Kalkulator Camarilla Pivot untuk XAUUSD bermerek GrivintFx. Isi angka harga lalu baca level hasil hitungan. Tampilan ungu neon, ramah HP.">
+<style>
+:root{--bg:#f7f3ff;--fg:#1c1030;--card:#fff;--ac:#7a12d4;--ln:#d9c6f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0618;--fg:#f1e9ff;--card:#1a0d2c;--ac:#c04dff;--ln:#43236a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e0618;--fg:#f1e9ff;--card:#1a0d2c;--ac:#c04dff;--ln:#43236a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:520px;margin:auto}
+b.br{color:var(--ac);font-size:30px;text-shadow:0 0 12px var(--ac);display:block}h1{font-size:19px;margin:0 0 16px}
+label{display:block;margin:10px 0 4px}input,textarea{width:100%;padding:12px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:8px}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:bold 16px system-ui}
+table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:9px 4px;border-bottom:1px solid var(--ln)}td+td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+p{font-size:14px}</style></head><body style="background:var(--bg)">
+<b class="br">GrivintFx</b><h1>Camarilla Pivot</h1><label for="h">High (tertinggi) kemarin</label><input id="h" inputmode="decimal" value=""><label for="l">Low (terendah) kemarin</label><input id="l" inputmode="decimal" value=""><label for="c">Close (penutupan) kemarin</label><input id="c" inputmode="decimal" value=""><button id="go">Hitung</button><div id="out" aria-live="polite"></div><p>Ambil dari candle D1 kemarin. S3/R3: area pantulan. Tembus S4/R4: batalkan reversal (pembalikan arah).</p>
+<script>
+function num(s){s=String(s).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s)}
+const v=id=>num(document.getElementById(id).value),f=x=>x.toFixed(2);
+function show(r){out.innerHTML='<table>'+r.map(a=>'<tr><td>'+a[0]+'<td>'+a[1]).join('')+'</table>'}
+function err(m){out.innerHTML='<p>'+m+'</p>'}
+go.onclick=()=>{const h=v('h'),l=v('l'),c=v('c');if(!(l>0&&h>=c&&c>=l))return err('Isi ketiganya. Close harus di antara Low dan High.');const d=(h-l)*1.1;show([['R4',f(c+d/2)],['R3',f(c+d/4)],['Close',f(c)],['S3',f(c-d/4)],['S4',f(c-d/2)]])}
+</script></body></html>
